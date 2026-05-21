@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= profile.name %> | Executive Studio</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <div class="studio-bar">
+    <button id="btn-toggle-admin" onclick="toggleAdminPanel()">Studio Mode</button>
+    <div id="admin-inputs" class="admin-inputs-group hidden">
+      <input type="password" id="admin-pass" placeholder="Access Code">
+      <button onclick="verifyAdmin()">Unlock</button>
+      <button id="btn-save" class="hidden" onclick="saveChanges()">Commit Changes</button>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <header class="profile-header">
+      <div class="avatar-wrapper">
+        <img id="profile-avatar" src="<%= profile.avatarUrl %>" alt="Avatar">
+        <div class="admin-edit-box hidden id-admin-fields" style="position:absolute; top:115px; width:250px; z-index:999;">
+          <input type="file" id="input-avatar-file" accept="image/*" onchange="previewImage(event)">
+        </div>
+      </div>
+      <div class="header-meta">
+        <h1 id="profile-name" class="editable" contenteditable="false"><%= profile.name %></h1>
+        <p id="profile-role" class="editable" contenteditable="false"><%= profile.role %></p>
+      </div>
+    </header>
+
+    <div class="bgm-widget">
+      <div class="bgm-row">
+        <div class="bgm-info">
+          <span class="pulse-icon"></span>
+          <span class="bgm-label">AMBIENT TRACK:</span>
+          <span id="track-title-display" class="track-name">No Soundtrack Loaded</span>
+        </div>
+        <div class="bgm-controls">
+          <button class="bgm-btn" onclick="prevTrack()">Prev</button>
+          <button id="btn-play-bgm" class="bgm-btn" style="background:#fff; color:#000;" onclick="toggleMusic()">Play</button>
+          <button class="bgm-btn" onclick="nextTrack()">Next</button>
+        </div>
+      </div>
+      <audio id="bgm-audio" loop src=""></audio>
+      <div class="admin-edit-box hidden id-admin-fields">
+        <input type="text" id="input-bgm-url" value="<%= profile.bgmUrl || '' %>" placeholder="link1.mp3, link2.mp3">
+      </div>
+    </div>
+
+    <section>
+      <div class="social-links">
+        <a id="link-ig" href="<%= profile.socials.instagram || '#' %>" target="_blank">Instagram</a>
+        <a id="link-tiktok" href="<%= profile.socials.tiktok || '#' %>" target="_blank">TikTok</a>
+        <a id="link-wa" href="<%= profile.socials.whatsapp || '#' %>" target="_blank">WhatsApp</a>
+        <a id="link-fb" href="<%= profile.socials.facebook || '#' %>" target="_blank">Facebook</a>
+        <a id="link-linkedin" href="<%= profile.socials.linkedin || '#' %>" target="_blank">LinkedIn</a>
+      </div>
+      <div class="admin-edit-box hidden id-admin-fields">
+        <input type="text" id="input-ig" value="<%= profile.socials.instagram || '' %>" placeholder="Instagram Link">
+        <input type="text" id="input-tiktok" value="<%= profile.socials.tiktok || '' %>" placeholder="TikTok Link">
+        <input type="text" id="input-wa" value="<%= profile.socials.whatsapp || '' %>" placeholder="WhatsApp Link">
+        <input type="text" id="input-fb" value="<%= profile.socials.facebook || '' %>" placeholder="Facebook Link">
+        <input type="text" id="input-linkedin" value="<%= profile.socials.linkedin || '' %>" placeholder="LinkedIn Link">
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="content-block">
+      <h2 class="section-title">Who I Am</h2>
+      <p id="profile-bio" class="editable bio-text" contenteditable="false"><%= profile.bio %></p>
+    </section>
+
+    <section class="content-block">
+      <h2 class="section-title">Skills Snapshot</h2>
+      <div class="skills-container">
+        <div class="skill-item">
+          <div class="skill-info"><span>Web Development (HTML/CSS/JS)</span><span>90%</span></div>
+          <div class="skill-bar"><div class="skill-progress" style="width: 90%;"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span>UI/UX & Minimalist Design</span><span>85%</span></div>
+          <div class="skill-bar"><div class="skill-progress" style="width: 85%;"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span>Creative Content & Photography Aesthetics</span><span>80%</span></div>
+          <div class="skill-bar"><div class="skill-progress" style="width: 80%;"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-block">
+      <h2 class="section-title">Experience & Projects</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="time-dot"></div>
+          <div class="time-meta">
+            <span class="time-date">2026</span>
+            <strong class="editable" id="exp-1-title" contenteditable="false">Full-Stack Portfolio Project</strong>
+            <span class="time-org">Personal Lab Production</span>
+          </div>
+          <p class="editable" id="exp-1-desc" contenteditable="false">Membangun arsitektur web portfolio berbasis Node.js dan Express yang di-deploy langsung secara real-time melalui smartphone.</p>
+        </div>
+
+        <div class="timeline-item">
+          <div class="time-dot"></div>
+          <div class="time-meta">
+            <span class="time-date">2026</span>
+            <strong class="editable" id="exp-2-title" contenteditable="false">Sundanese Literature Infographic Project</strong>
+            <span class="time-org">Academic Assignment</span>
+          </div>
+          <p class="editable" id="exp-2-desc" contenteditable="false">Merancang visualisasi resensi novel sastra daerah dengan komposisi layout modern dan tipografi yang bersih.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-block">
+      <h2 class="section-title">What I Do</h2>
+      <div class="cards-grid">
+        <div class="premium-card">
+          <h3 id="service-1-title" class="editable" contenteditable="false">Creative Strategy</h3>
+          <p id="service-1-desc" class="editable" contenteditable="false">Membentuk arsitektur visual digital yang berkarakter kuat, sinematik, mendalam, dan eksklusif.</p>
+        </div>
+        <div class="premium-card">
+          <h3 id="service-2-title" class="editable" contenteditable="false">Web Engineering</h3>
+          <p id="service-2-desc" class="editable" contenteditable="false">Merancang sistem aplikasi web modern berkinerja tinggi dengan mikro-interaksi animasi yang sangat presisi.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-block">
+      <h2 class="section-title">Where I'm Going</h2>
+      <ul class="goals-list">
+        <li class="editable" id="goal-1" contenteditable="false">Mengeksplorasi integrasi UI/UX interaktif tingkat lanjut menggunakan Framework modern.</li>
+        <li class="editable" id="goal-2" contenteditable="false">Membangun studio desain digital berskala kecil yang berfokus pada estetika minimalis-sinematik.</li>
+      </ul>
+    </section>
+
+  </div>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>
